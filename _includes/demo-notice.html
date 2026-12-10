@@ -1,0 +1,7 @@
+{%- comment -%} Shown on forms while booking_endpoint is "demo" in _config.yml. {%- endcomment -%}
+{%- if site.booking_endpoint == "demo" %}
+<p class="flex items-start gap-3 rounded-lg border-2 border-dashed border-fluoro-orange/60 bg-fluoro-orange/5 px-4 py-3 text-sm text-gray-300">
+    <span class="flex-shrink-0 rounded bg-fluoro-orange px-2 py-0.5 font-display font-bold text-xs text-black tracking-wider">DEMO</span>
+    <span>This is a test build. Try the form freely: nothing is sent, and you'll see exactly what would have been sent.</span>
+</p>
+{%- endif %}

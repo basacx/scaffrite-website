@@ -7,18 +7,18 @@ description: >-
 email: hire@scaffrite.com.au
 
 # Phone number as shown on the page.
-phone_display: 1300 SCAFFRITE
-# The same number as digits for tap-to-call, e.g. "+61 1300 123 456".
-# Leave empty to hide every "Call" button. (A 1300 number has 10 digits, so
-# "1300 SCAFFRITE" can't be dialled as it stands.)
-phone_tel: ""
+phone_display: "(+12)34567899"
+# The same number as digits for tap-to-call. Leave empty to hide every
+# "Call" button. (Test number for the dev build; replace before launch.)
+phone_tel: "+1234567899"
 
-# Where booking requests are sent. Create a free form at a service such as
-# Formspree (https://formspree.io) or Web3Forms and paste its endpoint URL
-# here, e.g. "https://formspree.io/f/abcdwxyz".
-# While this is empty, the booking form opens the visitor's email app with
-# the request filled in, addressed to the email above.
-booking_endpoint: ""
+# Where booking requests and job applications are sent.
+# - "demo": dev/test build. Forms act as if they sent, show what would have
+#   been sent, and a "Demo build" notice. Nothing leaves the browser.
+# - A form service URL, e.g. "https://formspree.io/f/abcdwxyz" (Formspree,
+#   Web3Forms or similar): forms are POSTed there.
+# - Empty: forms open the visitor's email app, addressed to the email above.
+booking_endpoint: "demo"
 
 # Social profile links. Add the full URL to show the icon in the footer.
 social:
@@ -46,3 +46,8 @@ exclude:
   - tailwind.config.js
   - scripts
   - _tailwind
+  - tests
+  - playwright.config.js
+  - _test_site
+  - test-results
+  - playwright-report

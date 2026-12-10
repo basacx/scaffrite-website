@@ -1,0 +1,40 @@
+# Runs on every pull request:
+# 1. Fails if assets/css/site.css wasn't rebuilt after classes changed.
+# 2. Builds the site with Jekyll and runs the Playwright tests in tests/
+#    (layout at 7 screen widths, accessibility, forms, menu, filter).
+name: Site checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  css:
+    name: Compiled CSS is up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:css
+      - run: git diff --exit-code assets/css/site.css || (echo "::error::Run 'npm run build:css' and commit assets/css/site.css" && exit 1)
+
+  test:
+    name: Layout, accessibility and behaviour tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      # Same Jekyll major version GitHub Pages uses
+      - run: gem install jekyll -v '~> 3.10' --no-document && gem install jekyll-sitemap kramdown-parser-gfm webrick --no-document
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

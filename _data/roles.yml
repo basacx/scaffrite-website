@@ -1,0 +1,11 @@
+# Roles shown on the careers page. Edit freely; the form's "Role" list
+# comes from here too.
+- title: Scaffolding labourer
+  summary: Carry, pass and stack gear, help erect and dismantle, keep sites tidy and safe. A great way into the industry.
+  needs: White card. Scaffolding ticket welcome but not required.
+- title: Basic scaffolder
+  summary: Erect and dismantle standard scaffolds on residential and light commercial jobs.
+  needs: Basic scaffolding licence (SB), white card, working at heights.
+- title: Intermediate or advanced scaffolder
+  summary: Lead crews on commercial and industrial sites, including complex and suspended systems.
+  needs: Intermediate (SI) or advanced (SA) licence, white card, working at heights.

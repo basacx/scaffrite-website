@@ -1,0 +1,55 @@
+{%- comment -%} Original scaffold-frame illustration for the home hero. {%- endcomment -%}
+<svg class="{{ include.class }}" viewBox="0 0 600 700" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+<rect x="38" y="688" width="44" height="8" fill="currentColor" stroke="none" opacity=".5"/>
+<rect x="198" y="688" width="44" height="8" fill="currentColor" stroke="none" opacity=".5"/>
+<rect x="358" y="688" width="44" height="8" fill="currentColor" stroke="none" opacity=".5"/>
+<rect x="518" y="688" width="44" height="8" fill="currentColor" stroke="none" opacity=".5"/>
+<line x1="60" y1="30" x2="60" y2="690" stroke-width="6"/>
+<line x1="220" y1="30" x2="220" y2="690" stroke-width="6"/>
+<line x1="380" y1="30" x2="380" y2="690" stroke-width="6"/>
+<line x1="540" y1="30" x2="540" y2="690" stroke-width="6"/>
+<line x1="30" y1="110" x2="570" y2="110" stroke-width="4"/>
+<line x1="30" y1="240" x2="570" y2="240" stroke-width="4"/>
+<line x1="30" y1="370" x2="570" y2="370" stroke-width="4"/>
+<line x1="30" y1="500" x2="570" y2="500" stroke-width="4"/>
+<line x1="30" y1="630" x2="570" y2="630" stroke-width="4"/>
+<line x1="60" y1="110" x2="220" y2="240" stroke-width="3" opacity=".7"/>
+<line x1="380" y1="110" x2="540" y2="240" stroke-width="3" opacity=".7"/>
+<line x1="380" y1="240" x2="220" y2="370" stroke-width="3" opacity=".7"/>
+<line x1="60" y1="370" x2="220" y2="500" stroke-width="3" opacity=".7"/>
+<line x1="380" y1="370" x2="540" y2="500" stroke-width="3" opacity=".7"/>
+<line x1="380" y1="500" x2="220" y2="630" stroke-width="3" opacity=".7"/>
+<rect x="66" y="96" width="148" height="10" rx="2" fill="currentColor" stroke="none" opacity=".35"/>
+<rect x="386" y="96" width="148" height="10" rx="2" fill="currentColor" stroke="none" opacity=".35"/>
+<rect x="226" y="226" width="148" height="10" rx="2" fill="currentColor" stroke="none" opacity=".35"/>
+<rect x="386" y="226" width="148" height="10" rx="2" fill="currentColor" stroke="none" opacity=".35"/>
+<rect x="66" y="356" width="148" height="10" rx="2" fill="currentColor" stroke="none" opacity=".35"/>
+<rect x="226" y="356" width="148" height="10" rx="2" fill="currentColor" stroke="none" opacity=".35"/>
+<rect x="66" y="486" width="148" height="10" rx="2" fill="currentColor" stroke="none" opacity=".35"/>
+<rect x="386" y="486" width="148" height="10" rx="2" fill="currentColor" stroke="none" opacity=".35"/>
+<line x1="30" y1="50" x2="570" y2="50" stroke-width="3" opacity=".8"/>
+<circle cx="60" cy="110" r="7" fill="currentColor" stroke="none"/>
+<circle cx="60" cy="240" r="7" fill="currentColor" stroke="none"/>
+<circle cx="60" cy="370" r="7" fill="currentColor" stroke="none"/>
+<circle cx="60" cy="500" r="7" fill="currentColor" stroke="none"/>
+<circle cx="60" cy="630" r="7" fill="currentColor" stroke="none"/>
+<circle cx="60" cy="50" r="7" fill="currentColor" stroke="none"/>
+<circle cx="220" cy="110" r="7" fill="currentColor" stroke="none"/>
+<circle cx="220" cy="240" r="7" fill="currentColor" stroke="none"/>
+<circle cx="220" cy="370" r="7" fill="currentColor" stroke="none"/>
+<circle cx="220" cy="500" r="7" fill="currentColor" stroke="none"/>
+<circle cx="220" cy="630" r="7" fill="currentColor" stroke="none"/>
+<circle cx="220" cy="50" r="7" fill="currentColor" stroke="none"/>
+<circle cx="380" cy="110" r="7" fill="currentColor" stroke="none"/>
+<circle cx="380" cy="240" r="7" fill="currentColor" stroke="none"/>
+<circle cx="380" cy="370" r="7" fill="currentColor" stroke="none"/>
+<circle cx="380" cy="500" r="7" fill="currentColor" stroke="none"/>
+<circle cx="380" cy="630" r="7" fill="currentColor" stroke="none"/>
+<circle cx="380" cy="50" r="7" fill="currentColor" stroke="none"/>
+<circle cx="540" cy="110" r="7" fill="currentColor" stroke="none"/>
+<circle cx="540" cy="240" r="7" fill="currentColor" stroke="none"/>
+<circle cx="540" cy="370" r="7" fill="currentColor" stroke="none"/>
+<circle cx="540" cy="500" r="7" fill="currentColor" stroke="none"/>
+<circle cx="540" cy="630" r="7" fill="currentColor" stroke="none"/>
+<circle cx="540" cy="50" r="7" fill="currentColor" stroke="none"/>
+</svg>
