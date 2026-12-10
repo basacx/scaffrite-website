@@ -46,3 +46,8 @@ exclude:
   - tailwind.config.js
   - scripts
   - _tailwind
+  - tests
+  - playwright.config.js
+  - _test_site
+  - test-results
+  - playwright-report

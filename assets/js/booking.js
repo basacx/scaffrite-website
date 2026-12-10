@@ -1,11 +1,8 @@
 /* Booking form: crew size picker, date-range calendar, validation and submit.
    Loaded only on the booking page.
 
-   Where requests go:
-   - If `booking_endpoint` is set in _config.yml (e.g. a Formspree or
-     Web3Forms URL), the form is POSTed there and the visitor stays on the page.
-   - Otherwise the visitor's email app opens with the request written out,
-     addressed to the site email, so no booking is ever silently lost. */
+   Sending, error summary and validation helpers live in forms.js, which
+   must load first. */
 (function () {
     'use strict';
 
@@ -37,6 +34,7 @@
         startInput: document.getElementById('startDate'),
         endInput: document.getElementById('endDate'),
         honeypot: document.getElementById('website'),
+        remember: document.getElementById('rememberDetails'),
         errors: document.getElementById('formErrors'),
         status: document.getElementById('formStatus'),
         submit: form.querySelector('button[type="submit"]'),
@@ -297,89 +295,62 @@
 
     /* ---------- Validation ---------- */
 
-    function fieldName(field) {
-        var label = form.querySelector('label[for="' + field.id + '"]');
-        return label ? label.textContent.replace(/\(optional\)/i, '').trim().toLowerCase() : field.name;
-    }
+    var F = window.ScaffriteForms;
 
     function validate() {
         var messages = [];
         if (!el.labourerCount.value) messages.push('Select the number of labourers.');
-
-        form.querySelectorAll('select[required]').forEach(function (field) {
-            var valid = field.checkValidity();
-            field.setAttribute('aria-invalid', String(!valid));
-            if (!valid) messages.push('Choose a ' + fieldName(field) + '.');
-        });
-
         if (!startDate) messages.push('Pick a start date from the calendar.');
+        return messages.concat(F.validateFields(form));
+    }
 
-        form.querySelectorAll('input[required], textarea[required]').forEach(function (field) {
-            // Trim so a field of only spaces doesn't count as filled in.
-            if (field.value.trim() !== field.value) field.value = field.value.trim();
-            var valid = field.checkValidity();
-            field.setAttribute('aria-invalid', String(!valid));
-            if (!valid) {
-                var name = fieldName(field);
-                if (field.validity.valueMissing) messages.push('Enter your ' + name + '.');
-                else if (field.type === 'email') messages.push('Check your email address, e.g. name@company.com.');
-                else if (field.type === 'tel') messages.push('Check your phone number (digits, spaces and + only).');
-                else messages.push('Check your ' + name + '.');
+    F.watchFixes(form, function () { return submitted; });
+
+    /* ---------- Remember my details (stored only on this device) ---------- */
+
+    var REMEMBER_KEY = 'scaffrite.bookingContact';
+    var REMEMBER_FIELDS = ['company', 'contact', 'phone', 'email'];
+
+    function storage() {
+        try { return window.localStorage; } catch (err) { return null; }
+    }
+
+    function loadRemembered() {
+        var store = storage();
+        if (!store || !el.remember) return;
+        try {
+            var saved = JSON.parse(store.getItem(REMEMBER_KEY) || 'null');
+            if (!saved) return;
+            REMEMBER_FIELDS.forEach(function (name) {
+                if (saved[name] && !form[name].value) form[name].value = saved[name];
+            });
+            el.remember.checked = true;
+        } catch (err) { /* ignore bad data */ }
+    }
+
+    function saveRemembered() {
+        var store = storage();
+        if (!store || !el.remember) return;
+        try {
+            if (el.remember.checked) {
+                var data = {};
+                REMEMBER_FIELDS.forEach(function (name) { data[name] = form[name].value; });
+                store.setItem(REMEMBER_KEY, JSON.stringify(data));
+            } else {
+                store.removeItem(REMEMBER_KEY);
             }
-        });
-        return messages;
+        } catch (err) { /* storage full or blocked: not important */ }
     }
 
-    function showErrors(messages) {
-        if (!messages.length) {
-            el.errors.classList.add('hidden');
-            el.errors.replaceChildren();
-            return;
-        }
-        var heading = document.createElement('p');
-        heading.className = 'font-bold mb-2';
-        heading.textContent = 'Please fix the following:';
-        var list = document.createElement('ul');
-        list.className = 'list-disc pl-5 space-y-1';
-        messages.forEach(function (msg) {
-            var li = document.createElement('li');
-            li.textContent = msg;
-            list.appendChild(li);
+    if (el.remember) {
+        if (!storage()) el.remember.closest('[data-remember]').hidden = true;
+        // Unticking forgets straight away
+        el.remember.addEventListener('change', function () {
+            if (!el.remember.checked) saveRemembered();
         });
-        el.errors.replaceChildren(heading, list);
-        el.errors.classList.remove('hidden');
-        el.errors.focus();
     }
-
-    // Once someone has tried to submit, clear each field's red outline as
-    // it's fixed. The error summary itself only updates on the next submit,
-    // so the layout doesn't jump while someone is reaching for the button.
-    function recheck(e) {
-        if (submitted && e.target.hasAttribute('aria-invalid')) {
-            e.target.setAttribute('aria-invalid', String(!e.target.checkValidity()));
-        }
-    }
-    form.addEventListener('input', recheck);
-    form.addEventListener('change', recheck);
 
     /* ---------- Submit ---------- */
-
-    function setStatus(kind, text, extraNode) {
-        var p = document.createElement('p');
-        p.className = kind === 'error' ? 'text-red-300' : 'text-green-400';
-        p.textContent = text;
-        if (extraNode) {
-            p.appendChild(document.createTextNode(' '));
-            p.appendChild(extraNode);
-        }
-        el.status.replaceChildren(p);
-    }
-
-    function setBusy(busy, label) {
-        el.submit.disabled = busy;
-        el.submit.setAttribute('aria-busy', String(busy));
-        el.submitLabel.textContent = label;
-    }
 
     function summaryText() {
         var typeOption = el.projectType.options[el.projectType.selectedIndex];
@@ -387,7 +358,7 @@
             'Booking request from the Scaffrite website',
             '',
             'Labourers: ' + el.labourerCount.value + (el.labourerCount.value === '10' ? '+' : ''),
-            'Project type: ' + (typeOption ? typeOption.text : ''),
+            'Project type: ' + (typeOption && typeOption.value ? typeOption.text : ''),
             'Start date: ' + (startDate ? formatDate(startDate, LABEL_FORMAT) : ''),
             'End date: ' + (endDate ? formatDate(endDate, LABEL_FORMAT) : 'Same day (one-day job)'),
             'Duration: ' + el.durationDisplay.textContent,
@@ -403,42 +374,16 @@
         return lines.join('\n');
     }
 
-    function mailtoLink() {
-        var subject = 'Crew booking: ' + form.company.value + ' (' +
-            (startDate ? formatDate(startDate, DISPLAY_FORMAT) : '') + ')';
-        return 'mailto:' + bookingEmail +
-            '?subject=' + encodeURIComponent(subject) +
-            '&body=' + encodeURIComponent(summaryText());
-    }
-
-    function emailFallbackLink(text) {
-        var a = document.createElement('a');
-        a.href = mailtoLink();
-        a.className = 'underline';
-        a.textContent = text;
-        return a;
-    }
-
-    function onSent() {
-        el.submit.classList.add('btn-success');
-        el.submitLabel.textContent = 'REQUEST SENT!';
-        setStatus('ok', 'Thanks, your booking request has been sent. We’ll confirm availability within 2 hours.');
-        setTimeout(function () {
-            el.submit.classList.remove('btn-success');
-            setBusy(false, originalLabel);
-            resetForm();
-        }, 4000);
-    }
-
     function resetForm() {
         form.reset();
         form.querySelectorAll('[aria-invalid]').forEach(function (f) { f.removeAttribute('aria-invalid'); });
         submitted = false;
         selectLabourers(DEFAULT_LABOURERS);
         clearDates();
+        loadRemembered();
     }
 
-    var originalLabel = el.submitLabel.textContent;
+    var SENT_TEXT = 'Thanks, your booking request has been sent. We\u2019ll confirm availability within 2 hours.';
 
     form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -447,55 +392,40 @@
         el.status.replaceChildren();
 
         var errors = validate();
-        showErrors(errors);
+        F.showErrors(el.errors, errors);
         if (errors.length) return;
+
+        saveRemembered();
 
         // Bots fill the hidden field; pretend it worked and send nothing.
         if (el.honeypot && el.honeypot.value) {
-            onSent();
+            F.setStatus(el.status, 'ok', SENT_TEXT);
             return;
         }
-
-        if (!endpoint) {
-            // No form service set up yet: hand the request to the visitor's
-            // email app instead.
-            window.location.href = mailtoLink();
-            setStatus('ok', 'Your email app should open with the booking filled in. Press send there to finish.',
-                emailFallbackLink('Didn’t open? Try again.'));
-            return;
-        }
-
-        setBusy(true, 'SENDING REQUEST...');
 
         var data = new FormData(form);
-        data.delete('website');
+        data.delete('remember');
         data.set('labourers', el.labourerCount.value);
-        data.set('_subject', 'Crew booking: ' + form.company.value);
-        data.set('summary', summaryText());
 
-        var controller = 'AbortController' in window ? new AbortController() : null;
-        var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
-
-        fetch(endpoint, {
-            method: 'POST',
-            body: data,
-            headers: { Accept: 'application/json' },
-            signal: controller ? controller.signal : undefined
-        }).then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            onSent();
-        }).catch(function () {
-            setBusy(false, originalLabel);
-            setStatus('error', 'Sorry, your request couldn’t be sent. Please try again, or',
-                emailFallbackLink('email it to us instead.'));
-        }).then(function () {
-            if (timer) clearTimeout(timer);
+        F.send({
+            form: form,
+            endpoint: endpoint,
+            email: bookingEmail,
+            subject: 'Crew booking: ' + form.company.value + ' (' + formatDate(startDate, DISPLAY_FORMAT) + ')',
+            summary: summaryText(),
+            data: data,
+            status: el.status,
+            button: el.submit,
+            label: el.submitLabel,
+            sentText: SENT_TEXT,
+            onSuccess: resetForm
         });
     });
 
     /* ---------- Init ---------- */
 
     selectLabourers(DEFAULT_LABOURERS);
+    loadRemembered();
     updateSummary();
     renderCalendar();
 })();
