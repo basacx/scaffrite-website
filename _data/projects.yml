@@ -1,0 +1,26 @@
+# Project gallery. "wide: true" makes a card span two columns on large screens.
+# NOTE: these images are hot-linked from a third-party image proxy and appear to
+# belong to other companies. Replace them with Scaffrite's own photos in
+# assets/img/ before launch.
+- category: Commercial
+  title: Retail Development
+  summary: Large-scale commercial scaffolding system
+  image: https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/11903fb8eba5deb2d0cab78181ab331ceecc834b.jpg
+  alt: Commercial scaffolding around a retail development
+- category: Industrial
+  title: Major Infrastructure
+  summary: Complex industrial scaffolding structures
+  image: https://kimi-web-img.moonshot.cn/img/forwardconcept.ca/5ed5e06b1a756c2d3cdc5229ef25b529a82d12d5.jpg
+  alt: Industrial scaffolding lit up at night
+  wide: true
+- category: Residential
+  title: Home Construction
+  summary: Complete residential access solutions
+  image: https://kimi-web-img.moonshot.cn/img/www.blrodenscaffold.co.uk/811175ffe889d5d3d83a967614a4ac751ea2c6a0.jpg
+  alt: Scaffolding around a residential house
+  wide: true
+- category: Team
+  title: Certified Crews
+  summary: Safety compliant professionals
+  image: https://kimi-web-img.moonshot.cn/img/i0.wp.com/30c0ffc0d6c59d892fe5bf2ed57f0e1248d1e4a8.jpg
+  alt: Professional scaffolders working on a structure

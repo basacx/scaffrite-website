@@ -1,0 +1,21 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+description: Commercial, industrial and residential scaffolding projects delivered by Scaffrite crews across Southeast Queensland.
+---
+
+{% include page-hero.html eyebrow="Our work" title="PROJECT" highlight="SCALE" intro="From residential renovations to industrial complexes, our crews have tackled scaffolding projects across Southeast Queensland." %}
+
+<section class="py-24 bg-construction-black" aria-labelledby="gallery-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="gallery-title" class="sr-only">Project gallery</h2>
+        <ul class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+            {%- for project in site.data.projects %}
+            {% include project-card.html project=project allow_wide=true %}
+            {%- endfor %}
+        </ul>
+    </div>
+</section>
+
+{% include cta-band.html %}

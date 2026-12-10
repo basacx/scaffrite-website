@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Scaffrite shared styles
+   Utility classes come from Tailwind; this file holds the custom theme
+   pieces that Tailwind doesn't provide.
+   ========================================================================== */
+
+:root {
+    --color-orange: #FF6B00;
+    --color-orange-dark: #E65100;
+    --color-black: #0A0A0A;
+    --color-gray: #2A2A2A;
+    --header-height: 5.5rem;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Keep anchor targets clear of the sticky header */
+    scroll-padding-top: var(--header-height);
+}
+
+/* ---------- Accessibility ---------- */
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-orange);
+    color: #000;
+    font-weight: 700;
+    border-radius: 0.25rem;
+}
+.skip-link:focus {
+    top: 1rem;
+}
+
+main:focus {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 3px;
+}
+
+/* ---------- Decorative backgrounds ---------- */
+
+.diagonal-stripes {
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255, 107, 0, 0.1) 10px,
+        rgba(255, 107, 0, 0.1) 20px
+    );
+    background-size: 50px 50px;
+}
+
+.hazard-stripes {
+    background: repeating-linear-gradient(
+        45deg,
+        var(--color-orange),
+        var(--color-orange) 10px,
+        var(--color-black) 10px,
+        var(--color-black) 20px
+    );
+}
+
+.scaffold-grid {
+    background-image:
+        linear-gradient(rgba(255, 107, 0, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 107, 0, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+.glass-panel {
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 107, 0, 0.3);
+}
+
+.text-stroke {
+    -webkit-text-stroke: 2px var(--color-orange);
+    color: transparent;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-orange) 0%, var(--color-orange-dark) 100%);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4);
+}
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+    transform: rotate(45deg);
+    transition: all 0.6s;
+    pointer-events: none;
+}
+.btn-primary:hover::after {
+    left: 100%;
+}
+.btn-primary:disabled {
+    cursor: wait;
+    transform: none;
+}
+
+/* Current page in the main nav */
+.nav-link[aria-current="page"] {
+    box-shadow: inset 0 -2px 0 var(--color-orange);
+    padding-bottom: 0.25rem;
+}
+
+/* ---------- Footer ---------- */
+
+.service-areas li::before {
+    content: '• ';
+    color: var(--color-orange);
+}
+
+/* ---------- Project cards ---------- */
+
+/* Captions are always visible on touch screens (no hover), and also when a
+   card's link has keyboard focus. */
+.project-card .project-overlay,
+.project-card .project-caption {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+@media (hover: hover) {
+    .project-card .project-overlay { opacity: 0; }
+    .project-card .project-caption { transform: translateY(100%); }
+    .project-card:hover .project-overlay,
+    .project-card:focus-within .project-overlay { opacity: 1; }
+    .project-card:hover .project-caption,
+    .project-card:focus-within .project-caption { transform: translateY(0); }
+}
+
+/* ---------- Booking form ---------- */
+
+.input-field {
+    background: rgba(42, 42, 42, 0.8);
+    border: 2px solid #3A3A3A;
+    transition: all 0.3s ease;
+}
+.input-field:focus {
+    border-color: var(--color-orange);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2);
+    outline: none;
+}
+.input-field[aria-invalid="true"] {
+    border-color: #f87171;
+}
+
+.select-wrapper {
+    position: relative;
+}
+.select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 2px solid var(--color-orange);
+    border-bottom: 2px solid var(--color-orange);
+    transform: translateY(-75%) rotate(45deg);
+    pointer-events: none;
+}
+
+.labourer-btn[aria-pressed="true"] {
+    background-color: var(--color-orange);
+    border-color: var(--color-orange);
+    color: #000;
+}
+
+.calendar-day {
+    transition: all 0.2s ease;
+}
+.calendar-day:hover:not(:disabled) {
+    background-color: var(--color-orange);
+    color: #fff;
+    transform: scale(1.1);
+}
+.calendar-day:disabled {
+    color: #4b5563;
+    cursor: not-allowed;
+}
+.calendar-day.is-today {
+    box-shadow: inset 0 0 0 1px rgba(255, 107, 0, 0.6);
+}
+.calendar-day.selected {
+    background-color: var(--color-orange);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.5);
+}
+.calendar-day.range {
+    background-color: rgba(255, 107, 0, 0.3);
+    color: #fff;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    html { scroll-behavior: auto; }
+}

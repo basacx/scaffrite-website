@@ -1,0 +1,6 @@
+# Main navigation links. The logo links to the home page and
+# "Book now" is the call-to-action button, so neither is listed here.
+- title: Services
+  url: /services/
+- title: Projects
+  url: /projects/
