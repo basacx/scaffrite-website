@@ -5,7 +5,26 @@ description: >-
   Certified scaffolding labourers for commercial, residential and industrial
   projects across the Gold Coast and South East Queensland.
 email: hire@scaffrite.com.au
+
+# Phone number as shown on the page.
 phone_display: 1300 SCAFFRITE
+# The same number as digits for tap-to-call, e.g. "+61 1300 123 456".
+# Leave empty to hide every "Call" button. (A 1300 number has 10 digits, so
+# "1300 SCAFFRITE" can't be dialled as it stands.)
+phone_tel: ""
+
+# Where booking requests are sent. Create a free form at a service such as
+# Formspree (https://formspree.io) or Web3Forms and paste its endpoint URL
+# here, e.g. "https://formspree.io/f/abcdwxyz".
+# While this is empty, the booking form opens the visitor's email app with
+# the request filled in, addressed to the email above.
+booking_endpoint: ""
+
+# Social profile links. Add the full URL to show the icon in the footer.
+social:
+  facebook: ""
+  instagram: ""
+  linkedin: ""
 
 # The site lives at https://basacx.github.io/scaffrite-website/
 # If you move to a custom domain (e.g. scaffrite.com.au), set baseurl to ""
@@ -15,6 +34,15 @@ baseurl: "/scaffrite-website"
 
 lang: en-AU
 
+plugins:
+  - jekyll-sitemap
+
 exclude:
   - README.md
   - .gitignore
+  - package.json
+  - package-lock.json
+  - node_modules
+  - tailwind.config.js
+  - scripts
+  - _tailwind

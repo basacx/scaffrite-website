@@ -1,0 +1,20 @@
+{%- comment -%}
+Fixed bar along the bottom of phone screens, so booking (and calling, once
+phone_tel is set in _config.yml) is always one tap away.
+{%- endcomment -%}
+<div class="mobile-action-bar md:hidden fixed inset-x-0 bottom-0 z-40 bg-construction-black/95 backdrop-blur-md border-t border-fluoro-orange/30" data-action-bar>
+    <div class="flex gap-3 p-3">
+        {%- if site.phone_tel and site.phone_tel != "" %}
+        <a href="tel:{{ site.phone_tel }}" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border-2 border-gray-600 py-3 font-display font-bold">
+            {% include icon.html name="phone" %}<span>CALL</span>
+        </a>
+        {%- else %}
+        <a href="mailto:{{ site.email }}" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border-2 border-gray-600 py-3 font-display font-bold">
+            {% include icon.html name="mail" %}<span>EMAIL</span>
+        </a>
+        {%- endif %}
+        <a href="{{ '/booking/' | relative_url }}" class="btn-primary flex-[2] inline-flex items-center justify-center gap-2 rounded-lg py-3 font-display font-bold text-black">
+            <span>BOOK A CREW</span>{% include icon.html name="arrow-right" %}
+        </a>
+    </div>
+</div>

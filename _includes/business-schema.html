@@ -1,0 +1,24 @@
+{%- comment -%} Business details for search engines (schema.org). {%- endcomment -%}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": {{ '/#business' | absolute_url | jsonify }},
+    "name": {{ site.title | jsonify }},
+    "description": {{ site.description | strip_newlines | strip | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ '/assets/img/og-image.jpg' | absolute_url | jsonify }},
+    "logo": {{ '/assets/img/apple-touch-icon.png' | absolute_url | jsonify }},
+    "email": {{ site.email | jsonify }},
+    {%- if site.phone_tel and site.phone_tel != "" %}
+    "telephone": {{ site.phone_tel | jsonify }},
+    {%- endif %}
+    "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Gold Coast",
+        "addressRegion": "QLD",
+        "addressCountry": "AU"
+    },
+    "areaServed": {{ site.data.service_areas | jsonify }}
+}
+</script>

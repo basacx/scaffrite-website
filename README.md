@@ -16,21 +16,30 @@ install to publish changes: edit, commit, push.
 | `/booking/`   | `booking.html`  |
 | 404 page      | `404.html`      |
 
+| `/privacy/`   | `privacy.html`  |
+
 ## Where things live
 
 ```
-_config.yml            Site name, contact details, base URL
+_config.yml            Site name, email, phone, booking form endpoint, social links
 _layouts/default.html  The page shell (<head>, header, footer) every page uses
-_includes/             Shared pieces: header, footer, cards, banners
-_data/                 Content lists: navigation, services, projects
-assets/css/styles.css  Custom theme styles
-assets/js/             tailwind.config.js (theme colours/fonts), main.js (menu),
+_includes/             Shared pieces: header, footer, cards, banners, icons
+_data/                 Content lists: navigation, services, projects, project
+                       types, service areas, credentials, FAQ
+_tailwind/site.css     Stylesheet SOURCE (Tailwind + custom styles). Edit this.
+assets/css/site.css    Compiled stylesheet. Generated, don't edit by hand.
+assets/js/             main.js (menu, project filter, image fallback),
                        booking.js (booking form, booking page only)
-assets/img/            Images and favicon
+assets/img/            Favicon, app icons, social-share image
+scripts/make-images.js Regenerates the social-share image and app icons
+tailwind.config.js     Theme colours/fonts and which files Tailwind scans
 ```
 
 - **Add a nav link:** add an entry to `_data/navigation.yml`.
-- **Add or edit a project:** edit `_data/projects.yml`.
+- **Add or edit a project:** edit `_data/projects.yml`. New categories appear
+  in the projects filter automatically.
+- **Edit FAQs, service areas, project types or credentials:** edit the matching
+  file in `_data/`. They update everywhere they're used.
 - **Add a page:** create `my-page.html` starting with front matter:
 
   ```
@@ -46,6 +55,28 @@ Always link with the `relative_url` filter, e.g.
 `{{ '/services/' | relative_url }}`, so links work under the
 `/scaffrite-website/` sub-path and keep working if the site moves to its own
 domain (then set `baseurl: ""` in `_config.yml`).
+
+## Styles: rebuild after changing classes
+
+The site uses a compiled Tailwind stylesheet (about 28 KB) instead of the
+Tailwind CDN script, so pages load fast and don't flash unstyled. Tailwind only
+includes classes it finds in the files, so **after adding or changing classes
+in any page, include or script, rebuild and commit `assets/css/site.css`:**
+
+```sh
+npm install        # once
+npm run build:css  # or: npm run watch:css while editing
+```
+
+## Booking form
+
+Set `booking_endpoint` in `_config.yml` to a form service URL (Formspree,
+Web3Forms or similar, free tiers available) and requests are sent there.
+Until then, pressing submit opens the visitor's email app with the booking
+written out, addressed to `email` in `_config.yml`.
+
+The form has a hidden spam-trap field, validates every field, and shows a
+retry plus email fallback if sending fails.
 
 ## Preview locally (optional)
 
@@ -64,9 +95,14 @@ header and footer are filled in by Jekyll.
 ## Known to-dos before launch
 
 - Replace the hot-linked project photos (`_data/projects.yml`, home hero) with
-  Scaffrite's own images in `assets/img/`.
-- Connect the booking form to a real form service; it currently only
-  simulates sending (see the TODO in `assets/js/booking.js`).
-- Add a privacy policy page (the form collects personal details) and real
-  social media links (see comments in `_includes/footer.html`).
-- Swap the Tailwind Play CDN for a compiled stylesheet for production speed.
+  Scaffrite's own images in `assets/img/`. If a photo fails to load, a branded
+  placeholder shows instead of a broken image.
+- Set `booking_endpoint` in `_config.yml` (see "Booking form" above).
+- Set `phone_tel` in `_config.yml` to the real dialable number. "1300
+  SCAFFRITE" has too many letters to dial, so Call buttons stay hidden until
+  this is set.
+- Review the privacy policy (`privacy.html`) against how bookings are handled.
+- Check the claims in `_data/credentials.yml` and `_data/faq.yml` are current.
+- Add social profile URLs under `social:` in `_config.yml`.
+- `robots.txt` and the sitemap only take full effect once the site is on its
+  own domain.

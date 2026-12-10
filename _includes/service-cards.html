@@ -1,8 +1,8 @@
-<ul class="grid md:grid-cols-3 gap-8" role="list">
+<ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" role="list">
     {%- for service in site.data.services %}
-    <li class="group p-8 bg-construction-black border border-gray-800 hover:border-fluoro-orange transition-all duration-300 rounded-lg hover:-translate-y-2">
+    <li class="group p-6 sm:p-8 bg-construction-black border border-gray-800 hover:border-fluoro-orange transition duration-300 rounded-lg motion-safe:hover:-translate-y-2 {% if forloop.last %}sm:col-span-2 lg:col-span-1{% endif %}">
         <span class="w-16 h-16 bg-fluoro-orange/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-fluoro-orange transition-colors" aria-hidden="true">
-            <svg class="w-8 h-8 text-fluoro-orange group-hover:text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ service.icon }}"/></svg>
+            {% include icon.html path=service.icon class="w-8 h-8 text-fluoro-orange group-hover:text-black" %}
         </span>
         <h3 class="font-display font-bold text-2xl mb-3 text-white uppercase">{{ service.title }}</h3>
         <p class="text-gray-400">{{ service.summary }}</p>

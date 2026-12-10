@@ -5,43 +5,50 @@
     <nav class="bg-construction-black/95 backdrop-blur-md border-b border-fluoro-orange/20" aria-label="Main">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <a href="{{ '/' | relative_url }}" class="group flex items-center space-x-3 rounded" {% if page.url == '/' %}aria-current="page"{% endif %}>
-                    <span class="w-12 h-12 bg-fluoro-orange rounded flex items-center justify-center transform rotate-3 group-hover:rotate-0 transition-transform duration-300" aria-hidden="true">
+                <a href="{{ '/' | relative_url }}" class="group flex items-center gap-3 rounded" {% if page.url == '/' %}aria-current="page"{% endif %}>
+                    <span class="w-11 h-11 sm:w-12 sm:h-12 bg-fluoro-orange rounded flex items-center justify-center transform rotate-3 group-hover:rotate-0 transition-transform duration-300" aria-hidden="true">
                         <span class="text-construction-black font-display font-bold text-2xl">S</span>
                     </span>
                     <span>
-                        <span class="block font-display font-bold text-2xl tracking-tighter text-white leading-tight">SCAFFRITE</span>
+                        <span class="block font-display font-bold text-xl sm:text-2xl tracking-tighter text-white leading-tight">SCAFFRITE</span>
                         <span class="block text-xs text-fluoro-orange font-semibold tracking-widest">LABOUR HIRE</span>
                     </span>
                     <span class="sr-only">, home</span>
                 </a>
 
-                <div class="hidden md:flex items-center space-x-8">
+                <div class="hidden md:flex items-center gap-8">
                     {%- for item in site.data.navigation %}
                     {%- assign is_current = false %}
                     {%- if page.url == item.url %}{% assign is_current = true %}{% endif %}
                     <a href="{{ item.url | relative_url }}" class="nav-link font-semibold text-sm tracking-wide uppercase {% if is_current %}text-fluoro-orange{% else %}text-gray-300 hover:text-fluoro-orange{% endif %} transition-colors" {% if is_current %}aria-current="page"{% endif %}>{{ item.title }}</a>
                     {%- endfor %}
+                    {%- if site.phone_tel and site.phone_tel != "" %}
+                    <a href="tel:{{ site.phone_tel }}" class="hidden lg:inline-flex items-center gap-2 font-semibold text-sm text-gray-300 hover:text-fluoro-orange transition-colors">
+                        {% include icon.html name="phone" class="w-4 h-4 text-fluoro-orange" %}
+                        <span>{{ site.phone_display }}</span>
+                    </a>
+                    {%- endif %}
                     <a href="{{ '/booking/' | relative_url }}" class="btn-primary px-6 py-3 rounded font-display font-bold text-black tracking-wide" {% if page.url == '/booking/' %}aria-current="page"{% endif %}>BOOK NOW</a>
                 </div>
 
                 <button type="button" class="md:hidden text-fluoro-orange p-2 -mr-2 rounded" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false">
-                    <span class="sr-only">Open main menu</span>
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <span class="sr-only" data-menu-label>Open main menu</span>
+                    <span data-menu-icon="open">{% include icon.html name="menu" class="w-8 h-8" %}</span>
+                    <span data-menu-icon="close" hidden>{% include icon.html name="close" class="w-8 h-8" %}</span>
                 </button>
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden md:hidden bg-construction-black border-t border-fluoro-orange/20">
-            <div class="px-4 pt-2 pb-6 space-y-2">
-                <a href="{{ '/' | relative_url }}" class="block px-3 py-2 font-semibold uppercase {% if page.url == '/' %}text-fluoro-orange{% else %}text-gray-300 hover:text-fluoro-orange{% endif %}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
+        <div id="mobile-menu" class="md:hidden bg-construction-black border-t border-fluoro-orange/20 max-h-[calc(100vh-5.5rem)] overflow-y-auto" hidden>
+            <ul class="px-4 pt-2 pb-6 space-y-1" role="list">
+                <li><a href="{{ '/' | relative_url }}" class="block px-3 py-3 rounded font-semibold uppercase {% if page.url == '/' %}text-fluoro-orange{% else %}text-gray-300 hover:text-fluoro-orange{% endif %}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a></li>
                 {%- for item in site.data.navigation %}
                 {%- assign is_current = false %}
                 {%- if page.url == item.url %}{% assign is_current = true %}{% endif %}
-                <a href="{{ item.url | relative_url }}" class="block px-3 py-2 font-semibold uppercase {% if is_current %}text-fluoro-orange{% else %}text-gray-300 hover:text-fluoro-orange{% endif %}" {% if is_current %}aria-current="page"{% endif %}>{{ item.title }}</a>
+                <li><a href="{{ item.url | relative_url }}" class="block px-3 py-3 rounded font-semibold uppercase {% if is_current %}text-fluoro-orange{% else %}text-gray-300 hover:text-fluoro-orange{% endif %}" {% if is_current %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
                 {%- endfor %}
-                <a href="{{ '/booking/' | relative_url }}" class="block px-3 py-2 text-fluoro-orange font-bold" {% if page.url == '/booking/' %}aria-current="page"{% endif %}>BOOK NOW</a>
-            </div>
+                <li class="pt-3"><a href="{{ '/booking/' | relative_url }}" class="btn-primary block text-center px-3 py-3 rounded font-display font-bold text-black" {% if page.url == '/booking/' %}aria-current="page"{% endif %}>BOOK NOW</a></li>
+            </ul>
         </div>
     </nav>
 </header>

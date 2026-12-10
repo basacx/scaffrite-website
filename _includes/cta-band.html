@@ -1,11 +1,19 @@
-<section class="py-20 bg-construction-gray relative overflow-hidden" aria-labelledby="cta-title">
+<section class="py-16 md:py-20 bg-construction-gray relative overflow-hidden" aria-labelledby="cta-title">
     <div class="absolute inset-0 diagonal-stripes opacity-20" aria-hidden="true"></div>
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 id="cta-title" class="font-display font-bold text-4xl md:text-5xl mb-4">NEED A <span class="text-fluoro-orange">CREW?</span></h2>
+        <h2 id="cta-title" class="font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-4">NEED A <span class="text-fluoro-orange">CREW?</span></h2>
         <p class="text-gray-400 text-lg mb-8">Tell us what you need and when. We'll confirm availability within 2 hours.</p>
-        <a href="{{ '/booking/' | relative_url }}" class="btn-primary px-8 py-4 rounded-lg font-display font-bold text-lg text-black inline-flex items-center space-x-2">
-            <span>BOOK YOUR CREW</span>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+            <a href="{{ '/booking/' | relative_url }}" class="btn-primary px-8 py-4 rounded-lg font-display font-bold text-lg text-black inline-flex items-center justify-center gap-2">
+                <span>BOOK YOUR CREW</span>
+                {% include icon.html name="arrow-right" %}
+            </a>
+            {%- if site.phone_tel and site.phone_tel != "" %}
+            <a href="tel:{{ site.phone_tel }}" class="px-8 py-4 rounded-lg border-2 border-gray-600 hover:border-fluoro-orange font-display font-bold text-lg inline-flex items-center justify-center gap-2 transition-colors">
+                {% include icon.html name="phone" %}
+                <span>CALL {{ site.phone_display }}</span>
+            </a>
+            {%- endif %}
+        </div>
     </div>
 </section>

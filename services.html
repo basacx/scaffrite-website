@@ -7,40 +7,69 @@ description: Scaffolding labour hire for commercial, residential, industrial and
 
 {% include page-hero.html eyebrow="Scaffolding labour hire" title="OUR" highlight="SERVICES" intro="Certified scaffolding and access labourers, supplied for a day or for the life of your project." %}
 
-<section class="py-20 bg-construction-gray relative overflow-hidden" aria-labelledby="sectors-title">
+<section class="py-16 md:py-20 bg-construction-gray relative overflow-hidden" aria-labelledby="sectors-title">
     <div class="absolute inset-0 diagonal-stripes opacity-30" aria-hidden="true"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <h2 id="sectors-title" class="font-display font-bold text-3xl md:text-4xl mb-12">WHO WE <span class="text-fluoro-orange">WORK WITH</span></h2>
+        <h2 id="sectors-title" class="font-display font-bold text-3xl md:text-4xl mb-10 md:mb-12">WHO WE <span class="text-fluoro-orange">WORK WITH</span></h2>
         {% include service-cards.html %}
     </div>
 </section>
 
-<section class="py-24 bg-construction-black" aria-labelledby="types-title">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16">
+<section class="py-16 md:py-24 bg-construction-black" aria-labelledby="types-title">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16">
         <div>
             <h2 id="types-title" class="font-display font-bold text-3xl md:text-4xl mb-6">PROJECT <span class="text-fluoro-orange">TYPES</span></h2>
             <p class="text-gray-400 text-lg mb-8">Crews from one labourer to ten or more, for:</p>
             <ul class="space-y-4" role="list">
-                <li class="flex items-center gap-4 p-4 border border-gray-800 rounded-lg"><span class="w-2 h-8 bg-fluoro-orange rounded" aria-hidden="true"></span><span class="font-semibold">Commercial construction</span></li>
-                <li class="flex items-center gap-4 p-4 border border-gray-800 rounded-lg"><span class="w-2 h-8 bg-fluoro-orange rounded" aria-hidden="true"></span><span class="font-semibold">Residential builds</span></li>
-                <li class="flex items-center gap-4 p-4 border border-gray-800 rounded-lg"><span class="w-2 h-8 bg-fluoro-orange rounded" aria-hidden="true"></span><span class="font-semibold">Industrial maintenance</span></li>
-                <li class="flex items-center gap-4 p-4 border border-gray-800 rounded-lg"><span class="w-2 h-8 bg-fluoro-orange rounded" aria-hidden="true"></span><span class="font-semibold">Event and temporary structures</span></li>
-                <li class="flex items-center gap-4 p-4 border border-gray-800 rounded-lg"><span class="w-2 h-8 bg-fluoro-orange rounded" aria-hidden="true"></span><span class="font-semibold">Emergency work and repairs</span></li>
+                {%- for type in site.data.project_types %}
+                <li class="flex items-center gap-4 p-4 border border-gray-800 rounded-lg"><span class="w-2 h-8 bg-fluoro-orange rounded flex-shrink-0" aria-hidden="true"></span><span class="font-semibold">{{ type.title }}</span></li>
+                {%- endfor %}
             </ul>
         </div>
         <div>
-            <h2 class="font-display font-bold text-3xl md:text-4xl mb-6">SERVICE <span class="text-fluoro-orange">AREAS</span></h2>
+            <h2 id="areas-title" class="font-display font-bold text-3xl md:text-4xl mb-6">SERVICE <span class="text-fluoro-orange">AREAS</span></h2>
             <p class="text-gray-400 text-lg mb-8">Based on the Gold Coast, with crews available across:</p>
-            <ul class="grid grid-cols-2 gap-4" role="list">
-                <li class="p-4 bg-construction-gray rounded-lg font-semibold">Gold Coast</li>
-                <li class="p-4 bg-construction-gray rounded-lg font-semibold">Brisbane</li>
-                <li class="p-4 bg-construction-gray rounded-lg font-semibold">Sunshine Coast</li>
-                <li class="p-4 bg-construction-gray rounded-lg font-semibold">Toowoomba</li>
-                <li class="p-4 bg-construction-gray rounded-lg font-semibold">Northern NSW</li>
+            <ul class="grid grid-cols-1 min-[400px]:grid-cols-2 gap-4" role="list" aria-labelledby="areas-title">
+                {%- for area in site.data.service_areas %}
+                <li class="flex items-center gap-3 p-4 bg-construction-gray rounded-lg font-semibold">{% include icon.html name="pin" class="w-5 h-5 text-fluoro-orange flex-shrink-0" %}<span>{{ area }}</span></li>
+                {%- endfor %}
             </ul>
         </div>
     </div>
 </section>
+
+<section class="py-16 md:py-24 bg-construction-gray/40 border-t border-gray-800" aria-labelledby="faq-title">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="faq-title" class="font-display font-bold text-3xl md:text-4xl mb-10">COMMON <span class="text-fluoro-orange">QUESTIONS</span></h2>
+        <div class="space-y-4">
+            {%- for item in site.data.faq %}
+            <details class="faq-item group rounded-lg border border-gray-800 bg-construction-black open:border-fluoro-orange/60 transition-colors">
+                <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-lg">
+                    <span>{{ item.question }}</span>
+                    <span class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-fluoro-orange/10 text-fluoro-orange flex items-center justify-center" aria-hidden="true">{% include icon.html name="plus" class="w-5 h-5" %}</span>
+                </summary>
+                <p class="px-5 sm:px-6 pb-6 -mt-1 text-gray-400 leading-relaxed">{{ item.answer }}</p>
+            </details>
+            {%- endfor %}
+        </div>
+    </div>
+</section>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {%- for item in site.data.faq %}
+        {
+            "@type": "Question",
+            "name": {{ item.question | jsonify }},
+            "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer | jsonify }} }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+    ]
+}
+</script>
 
 {% include trust-badges.html %}
 {% include cta-band.html %}

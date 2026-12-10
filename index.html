@@ -4,68 +4,64 @@ title: Home
 ---
 
 <!-- Hero -->
-<section class="relative min-h-[calc(100vh-5.5rem)] flex items-center overflow-hidden scaffold-grid" aria-labelledby="hero-title">
+<section class="hero-min-h relative flex items-center overflow-hidden scaffold-grid" aria-labelledby="hero-title">
     <div class="absolute inset-0 bg-gradient-to-br from-construction-black via-construction-black/95 to-fluoro-orange/10" aria-hidden="true"></div>
-    <div class="absolute top-0 right-0 w-1/2 h-full opacity-20" aria-hidden="true">
-        <img src="https://kimi-web-img.moonshot.cn/img/forwardconcept.ca/5ed5e06b1a756c2d3cdc5229ef25b529a82d12d5.jpg" alt="" class="w-full h-full object-cover grayscale">
+    <div class="absolute top-0 right-0 w-full lg:w-1/2 h-full opacity-10 lg:opacity-20" aria-hidden="true">
+        <img src="https://kimi-web-img.moonshot.cn/img/forwardconcept.ca/5ed5e06b1a756c2d3cdc5229ef25b529a82d12d5.jpg" alt="" fetchpriority="high" decoding="async" class="w-full h-full object-cover grayscale" onerror="this.remove()">
     </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
-            <div class="space-y-8 animate-slide-up">
-                <p class="inline-flex items-center space-x-2 bg-fluoro-orange/10 border border-fluoro-orange/30 rounded-full px-4 py-2">
-                    <span class="w-2 h-2 bg-fluoro-orange rounded-full animate-pulse" aria-hidden="true"></span>
-                    <span class="text-fluoro-orange font-semibold text-sm tracking-wider">GOLD COAST BASED • SE QUEENSLAND</span>
-                </p>
-                <h1 id="hero-title" class="font-display font-bold text-5xl md:text-7xl lg:text-8xl leading-none tracking-tighter">
-                    ELITE<br>
-                    <span class="text-fluoro-orange">SCAFFOLDING</span><br>
-                    LABOUR
-                </h1>
-                <p class="text-xl text-gray-400 max-w-lg font-medium leading-relaxed">
-                    Top-quality labourers for scaffolding and access projects. From residential builds to commercial high-rises, we deliver the skilled workforce your project demands.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="{{ '/booking/' | relative_url }}" class="btn-primary px-8 py-4 rounded-lg font-display font-bold text-lg text-black inline-flex items-center space-x-2">
-                        <span>REQUEST CREW</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                    </a>
-                    <a href="{{ '/projects/' | relative_url }}" class="px-8 py-4 rounded-lg border-2 border-gray-600 hover:border-fluoro-orange text-white font-display font-bold text-lg transition-all hover:bg-fluoro-orange/10">
-                        VIEW PROJECTS
-                    </a>
-                </div>
-                <dl class="flex flex-wrap items-center gap-x-8 gap-y-4 pt-4">
-                    <div class="flex flex-col-reverse">
-                        <dt class="text-sm text-gray-400 font-semibold">PROJECTS COMPLETED</dt>
-                        <dd class="text-3xl font-display font-bold text-fluoro-orange">500+</dd>
-                    </div>
-                    <div class="w-px h-12 bg-gray-700" aria-hidden="true"></div>
-                    <div class="flex flex-col-reverse">
-                        <dt class="text-sm text-gray-400 font-semibold">AVAILABILITY</dt>
-                        <dd class="text-3xl font-display font-bold text-fluoro-orange">24/7</dd>
-                    </div>
-                    <div class="w-px h-12 bg-gray-700" aria-hidden="true"></div>
-                    <div class="flex flex-col-reverse">
-                        <dt class="text-sm text-gray-400 font-semibold">SAFETY RECORD</dt>
-                        <dd class="text-3xl font-display font-bold text-fluoro-orange">100%</dd>
-                    </div>
-                </dl>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 w-full">
+        <div class="max-w-3xl space-y-8 motion-safe:animate-slide-up">
+            <p class="inline-flex items-center gap-2 bg-fluoro-orange/10 border border-fluoro-orange/30 rounded-full px-4 py-2">
+                <span class="w-2 h-2 bg-fluoro-orange rounded-full animate-pulse flex-shrink-0" aria-hidden="true"></span>
+                <span class="text-fluoro-orange font-semibold text-xs sm:text-sm tracking-wider">GOLD COAST BASED • SE QUEENSLAND</span>
+            </p>
+            <h1 id="hero-title" class="font-display font-bold text-[clamp(2.4rem,12.5vw,3rem)] sm:text-6xl md:text-7xl lg:text-8xl leading-none tracking-tighter">
+                ELITE<br>
+                <span class="text-fluoro-orange">SCAFFOLDING</span><br>
+                LABOUR
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-400 max-w-lg font-medium leading-relaxed">
+                Top-quality labourers for scaffolding and access projects. From residential builds to commercial high-rises, we deliver the skilled workforce your project demands.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="{{ '/booking/' | relative_url }}" class="btn-primary px-8 py-4 rounded-lg font-display font-bold text-lg text-black inline-flex items-center justify-center gap-2">
+                    <span>REQUEST CREW</span>
+                    {% include icon.html name="arrow-right" %}
+                </a>
+                <a href="{{ '/projects/' | relative_url }}" class="px-8 py-4 rounded-lg border-2 border-gray-600 hover:border-fluoro-orange text-white font-display font-bold text-lg text-center transition-colors hover:bg-fluoro-orange/10">
+                    VIEW PROJECTS
+                </a>
             </div>
+            <dl class="grid grid-cols-3 max-w-md sm:max-w-lg divide-x divide-gray-700 pt-4">
+                <div class="flex flex-col-reverse pr-2 min-[360px]:pr-3 sm:pr-6">
+                    <dt class="text-[0.68rem] min-[360px]:text-xs sm:text-sm text-gray-400 font-semibold">PROJECTS COMPLETED</dt>
+                    <dd class="text-2xl sm:text-3xl font-display font-bold text-fluoro-orange">500+</dd>
+                </div>
+                <div class="flex flex-col-reverse px-2 min-[360px]:px-3 sm:px-6">
+                    <dt class="text-[0.68rem] min-[360px]:text-xs sm:text-sm text-gray-400 font-semibold">AVAILABILITY</dt>
+                    <dd class="text-2xl sm:text-3xl font-display font-bold text-fluoro-orange">24/7</dd>
+                </div>
+                <div class="flex flex-col-reverse pl-2 min-[360px]:pl-3 sm:pl-6">
+                    <dt class="text-[0.68rem] min-[360px]:text-xs sm:text-sm text-gray-400 font-semibold">SAFETY RECORD</dt>
+                    <dd class="text-2xl sm:text-3xl font-display font-bold text-fluoro-orange">100%</dd>
+                </div>
+            </dl>
         </div>
     </div>
 
-    <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-construction-black to-transparent" aria-hidden="true"></div>
+    <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-construction-black to-transparent pointer-events-none" aria-hidden="true"></div>
 </section>
 
 <!-- Services overview -->
-<section class="py-20 bg-construction-gray relative overflow-hidden" aria-labelledby="services-title">
+<section class="py-16 md:py-20 bg-construction-gray relative overflow-hidden" aria-labelledby="services-title">
     <div class="absolute inset-0 diagonal-stripes opacity-30" aria-hidden="true"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-12">
-            <h2 id="services-title" class="font-display font-bold text-4xl md:text-5xl">WHAT WE <span class="text-fluoro-orange">DO</span></h2>
-            <a href="{{ '/services/' | relative_url }}" class="font-display font-bold text-fluoro-orange hover:text-white transition-colors inline-flex items-center space-x-2">
+        <div class="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-10 md:mb-12">
+            <h2 id="services-title" class="font-display font-bold text-3xl sm:text-4xl md:text-5xl">WHAT WE <span class="text-fluoro-orange">DO</span></h2>
+            <a href="{{ '/services/' | relative_url }}" class="font-display font-bold text-fluoro-orange hover:text-white transition-colors inline-flex items-center gap-2">
                 <span>ALL SERVICES</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                {% include icon.html name="arrow-right" %}
             </a>
         </div>
         {% include service-cards.html %}
@@ -73,21 +69,22 @@ title: Home
 </section>
 
 <!-- Featured projects -->
-<section class="py-24 bg-construction-black" aria-labelledby="featured-title">
+<section class="py-16 md:py-24 bg-construction-black" aria-labelledby="featured-title">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-12">
+        <div class="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-10 md:mb-12">
             <div>
-                <h2 id="featured-title" class="font-display font-bold text-4xl md:text-5xl mb-4">RECENT <span class="text-fluoro-orange">WORK</span></h2>
+                <h2 id="featured-title" class="font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-4">RECENT <span class="text-fluoro-orange">WORK</span></h2>
                 <p class="text-gray-400 text-lg max-w-2xl">Scaffolding crews on sites across Southeast Queensland.</p>
             </div>
-            <a href="{{ '/projects/' | relative_url }}" class="font-display font-bold text-fluoro-orange hover:text-white transition-colors inline-flex items-center space-x-2">
+            <a href="{{ '/projects/' | relative_url }}" class="font-display font-bold text-fluoro-orange hover:text-white transition-colors inline-flex items-center gap-2">
                 <span>ALL PROJECTS</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                {% include icon.html name="arrow-right" %}
             </a>
         </div>
-        <ul class="grid md:grid-cols-3 gap-6" role="list">
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
             {%- for project in site.data.projects limit: 3 %}
-            {% include project-card.html project=project %}
+            {%- if forloop.last %}{% assign card_class = "sm:col-span-2 sm:aspect-[2/1] lg:col-span-1 lg:aspect-[4/3]" %}{% else %}{% assign card_class = "" %}{% endif %}
+            {% include project-card.html project=project class=card_class %}
             {%- endfor %}
         </ul>
     </div>
