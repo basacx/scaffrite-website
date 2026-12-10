@@ -1,0 +1,12 @@
+{
+  "name": "scaffrite-website",
+  "private": true,
+  "description": "Builds the compiled Tailwind stylesheet for the Scaffrite Jekyll site.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./_tailwind/site.css -o ./assets/css/site.css --minify",
+    "watch:css": "tailwindcss -i ./_tailwind/site.css -o ./assets/css/site.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}

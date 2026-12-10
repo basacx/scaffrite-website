@@ -7,10 +7,20 @@ description: Commercial, industrial and residential scaffolding projects deliver
 
 {% include page-hero.html eyebrow="Our work" title="PROJECT" highlight="SCALE" intro="From residential renovations to industrial complexes, our crews have tackled scaffolding projects across Southeast Queensland." %}
 
-<section class="py-24 bg-construction-black" aria-labelledby="gallery-title">
+<section class="py-16 md:py-24 bg-construction-black" aria-labelledby="gallery-title">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 id="gallery-title" class="sr-only">Project gallery</h2>
-        <ul class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" role="list">
+
+        {%- assign categories = site.data.projects | map: "category" | uniq %}
+        <div class="flex flex-wrap gap-3 mb-8" role="group" aria-label="Filter projects by type" data-project-filter hidden>
+            <button type="button" class="filter-btn px-4 py-2 rounded-full border-2 border-gray-600 hover:border-fluoro-orange font-semibold text-sm uppercase tracking-wide transition-colors" data-filter="all" aria-pressed="true">All</button>
+            {%- for category in categories %}
+            <button type="button" class="filter-btn px-4 py-2 rounded-full border-2 border-gray-600 hover:border-fluoro-orange font-semibold text-sm uppercase tracking-wide transition-colors" data-filter="{{ category | slugify }}" aria-pressed="false">{{ category }}</button>
+            {%- endfor %}
+        </div>
+        <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+
+        <ul class="project-grid grid sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list" data-project-grid>
             {%- for project in site.data.projects %}
             {% include project-card.html project=project allow_wide=true %}
             {%- endfor %}

@@ -3,14 +3,18 @@ layout: default
 title: Page not found
 permalink: /404.html
 sitemap: false
+noindex: true
 ---
 
 <section class="relative overflow-hidden scaffold-grid min-h-[60vh] flex items-center" aria-labelledby="page-title">
     <div class="absolute inset-0 bg-gradient-to-br from-construction-black via-construction-black/95 to-fluoro-orange/10" aria-hidden="true"></div>
     <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
-        <p class="font-display font-bold text-8xl text-stroke mb-6" aria-hidden="true">404</p>
-        <h1 id="page-title" class="font-display font-bold text-4xl md:text-5xl mb-4">PAGE <span class="text-fluoro-orange">NOT FOUND</span></h1>
+        <p class="font-display font-bold text-7xl sm:text-8xl text-stroke mb-6" aria-hidden="true">404</p>
+        <h1 id="page-title" class="font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-4">PAGE <span class="text-fluoro-orange">NOT FOUND</span></h1>
         <p class="text-gray-400 text-lg mb-10">That page has been taken down or never went up.</p>
-        <a href="{{ '/' | relative_url }}" class="btn-primary px-8 py-4 rounded-lg font-display font-bold text-lg text-black inline-block">BACK TO HOME</a>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ '/' | relative_url }}" class="btn-primary px-8 py-4 rounded-lg font-display font-bold text-lg text-black inline-block">BACK TO HOME</a>
+            <a href="{{ '/booking/' | relative_url }}" class="px-8 py-4 rounded-lg border-2 border-gray-600 hover:border-fluoro-orange font-display font-bold text-lg transition-colors">BOOK A CREW</a>
+        </div>
     </div>
 </section>

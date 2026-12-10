@@ -1,0 +1,12 @@
+# Kinds of work. Used on the services page and as the booking form's
+# "Project type" options. "value" is what the booking request sends.
+- value: commercial
+  title: Commercial construction
+- value: residential
+  title: Residential builds
+- value: industrial
+  title: Industrial maintenance
+- value: event
+  title: Event and temporary structures
+- value: emergency
+  title: Emergency work and repairs

@@ -1,22 +1,29 @@
-/* Shared Tailwind theme for every page (used by the Tailwind Play CDN). */
-tailwind.config = {
+/* Tailwind theme for the Scaffrite site.
+   After changing classes in any page, include, layout or script, rebuild the
+   stylesheet with `npm run build:css` (see README). */
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+    content: [
+        './*.html',
+        './_includes/**/*.html',
+        './_layouts/**/*.html',
+        './_data/**/*.yml',
+        './assets/js/**/*.js'
+    ],
     theme: {
         extend: {
             colors: {
                 'fluoro-orange': '#FF6B00',
                 'fluoro-orange-dark': '#E65100',
                 'construction-black': '#0A0A0A',
-                'construction-silver': '#C0C0C0',
-                'construction-gray': '#2A2A2A',
-                'safety-yellow': '#FFD700'
+                'construction-gray': '#2A2A2A'
             },
             fontFamily: {
-                display: ['"Chakra Petch"', 'sans-serif'],
-                body: ['Inter', 'sans-serif']
+                display: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
+                body: ['Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif']
             },
             animation: {
-                'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                'slide-up': 'slideUp 0.8s ease-out forwards',
+                'slide-up': 'slideUp 0.8s ease-out both',
                 'diagonal-stripes': 'diagonalStripes 20s linear infinite'
             },
             keyframes: {

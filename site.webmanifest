@@ -1,0 +1,18 @@
+---
+layout: null
+sitemap: false
+---
+{
+    "name": {{ site.title | jsonify }},
+    "short_name": "Scaffrite",
+    "start_url": {{ '/' | relative_url | jsonify }},
+    "scope": {{ '/' | relative_url | jsonify }},
+    "display": "standalone",
+    "background_color": "#0A0A0A",
+    "theme_color": "#0A0A0A",
+    "icons": [
+        { "src": {{ '/assets/img/favicon.svg' | relative_url | jsonify }}, "type": "image/svg+xml", "sizes": "any" },
+        { "src": {{ '/assets/img/icon-512.png' | relative_url | jsonify }}, "type": "image/png", "sizes": "512x512" },
+        { "src": {{ '/assets/img/apple-touch-icon.png' | relative_url | jsonify }}, "type": "image/png", "sizes": "180x180" }
+    ]
+}
