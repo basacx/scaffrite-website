@@ -1,0 +1,20 @@
+# Site settings, used by GitHub Pages (Jekyll) to build the site.
+title: Scaffrite Labour Hire
+tagline: Gold Coast Scaffolding Specialists
+description: >-
+  Certified scaffolding labourers for commercial, residential and industrial
+  projects across the Gold Coast and South East Queensland.
+email: hire@scaffrite.com.au
+phone_display: 1300 SCAFFRITE
+
+# The site lives at https://basacx.github.io/scaffrite-website/
+# If you move to a custom domain (e.g. scaffrite.com.au), set baseurl to ""
+# and url to "https://scaffrite.com.au".
+url: "https://basacx.github.io"
+baseurl: "/scaffrite-website"
+
+lang: en-AU
+
+exclude:
+  - README.md
+  - .gitignore

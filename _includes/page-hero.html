@@ -1,0 +1,21 @@
+{%- comment -%}
+Page banner for inner pages.
+Usage: {% include page-hero.html eyebrow="..." title="..." highlight="..." intro="..." %}
+{%- endcomment -%}
+<section class="relative overflow-hidden scaffold-grid border-b border-gray-800" aria-labelledby="page-title">
+    <div class="absolute inset-0 bg-gradient-to-br from-construction-black via-construction-black/95 to-fluoro-orange/10" aria-hidden="true"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+        {%- if include.eyebrow %}
+        <p class="inline-flex items-center space-x-2 bg-fluoro-orange/10 border border-fluoro-orange/30 rounded-full px-4 py-2 mb-6">
+            <span class="w-2 h-2 bg-fluoro-orange rounded-full animate-pulse" aria-hidden="true"></span>
+            <span class="text-fluoro-orange font-semibold text-sm tracking-wider uppercase">{{ include.eyebrow }}</span>
+        </p>
+        {%- endif %}
+        <h1 id="page-title" class="font-display font-bold text-4xl md:text-6xl lg:text-7xl leading-none tracking-tighter uppercase mb-6">
+            {{ include.title }} {% if include.highlight %}<span class="text-fluoro-orange">{{ include.highlight }}</span>{% endif %}
+        </h1>
+        {%- if include.intro %}
+        <p class="text-xl text-gray-400 max-w-2xl font-medium leading-relaxed">{{ include.intro }}</p>
+        {%- endif %}
+    </div>
+</section>
