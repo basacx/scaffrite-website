@@ -1,6 +1,9 @@
 /* Shared form helpers: error summary, status messages and delivery.
 
    Delivery works the same for every form on the site:
+   - If `booking_endpoint` is "demo" (dev/test builds), nothing is sent: the
+     form shows its normal sending and success states, plus a copy of what
+     would have been sent.
    - If `booking_endpoint` is set in _config.yml (a Formspree, Web3Forms or
      similar URL), the form is POSTed there and the visitor stays on the page.
    - Otherwise the visitor's email app opens with the message written out,
@@ -100,8 +103,41 @@
        opts: form, endpoint, email, subject, summary (plain text),
              data (FormData), status (element), button, label (element),
              sentText, onSuccess, onDone */
+    function demoReceipt(summary) {
+        var details = document.createElement('details');
+        details.className = 'mt-4 text-left rounded-lg border border-dashed border-fluoro-orange/50 bg-construction-black/60 font-normal';
+        var summaryEl = document.createElement('summary');
+        summaryEl.className = 'cursor-pointer px-4 py-3 text-fluoro-orange font-semibold';
+        summaryEl.textContent = 'Demo build: nothing was sent. See what would have been sent';
+        var pre = document.createElement('pre');
+        pre.className = 'px-4 pb-4 whitespace-pre-wrap break-words text-sm text-gray-300 font-body';
+        pre.textContent = summary;
+        details.append(summaryEl, pre);
+        return details;
+    }
+
     function send(opts) {
         var original = opts.label.textContent;
+
+        if (opts.endpoint === 'demo') {
+            opts.button.disabled = true;
+            opts.button.setAttribute('aria-busy', 'true');
+            opts.label.textContent = 'SENDING...';
+            setTimeout(function () {
+                opts.button.classList.add('btn-success');
+                opts.label.textContent = 'SENT!';
+                setStatus(opts.status, 'ok', opts.sentText);
+                opts.status.appendChild(demoReceipt(opts.summary));
+                setTimeout(function () {
+                    opts.button.classList.remove('btn-success');
+                    opts.button.disabled = false;
+                    opts.button.setAttribute('aria-busy', 'false');
+                    opts.label.textContent = original;
+                    if (opts.onSuccess) opts.onSuccess();
+                }, 2500);
+            }, 1200);
+            return;
+        }
 
         if (!opts.endpoint) {
             var href = mailtoHref(opts.email, opts.subject, opts.summary);

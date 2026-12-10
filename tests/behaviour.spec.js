@@ -5,6 +5,15 @@ test.beforeEach(async ({ page }) => {
     await blockExternal(page);
 });
 
+// Point every form at a different endpoint for this test ('' = email fallback).
+async function setEndpoint(page, endpoint) {
+    await page.addInitScript((value) => {
+        document.addEventListener('readystatechange', () => {
+            document.querySelectorAll('form[data-endpoint]').forEach((f) => { f.dataset.endpoint = value; });
+        });
+    }, endpoint);
+}
+
 async function fillContact(page) {
     await page.selectOption('#projectType', 'residential');
     await page.fill('#company', 'Test Co');
@@ -57,7 +66,26 @@ test('calendar: range by keyboard, month limits, clear', async ({ page }) => {
     await expect(page.locator('#durationDisplay')).toHaveText('--');
 });
 
+test('demo build: booking shows the demo notice and what would be sent', async ({ page }) => {
+    await page.goto('booking/');
+    await expect(page.getByText('This is a test build')).toBeVisible();
+    await page.locator('.calendar-day:not([disabled])').first().click();
+    await fillContact(page);
+    await page.click('button[type=submit]');
+    await expect(page.locator('#formStatus')).toContainText('has been sent');
+    const receipt = page.locator('#formStatus details');
+    await expect(receipt).toContainText('nothing was sent');
+    await receipt.locator('summary').click();
+    await expect(receipt).toContainText('Company: Test Co');
+});
+
+test('phone number is tappable', async ({ page }) => {
+    await page.goto('');
+    await expect(page.locator('footer a[href="tel:+1234567899"]')).toHaveText(/\(\+12\)34567899/);
+});
+
 test('booking without an endpoint falls back to email', async ({ page }) => {
+    await setEndpoint(page, '');
     await page.goto('booking/');
     await page.locator('.calendar-day:not([disabled])').first().click();
     await fillContact(page);
@@ -71,11 +99,7 @@ test('booking without an endpoint falls back to email', async ({ page }) => {
 test('booking posts to the endpoint when one is set, and handles failure', async ({ page }) => {
     let status = 200;
     await page.route('https://forms.example.test/f', (route) => route.fulfill({ status, contentType: 'application/json', body: '{}' }));
-    await page.addInitScript(() => {
-        document.addEventListener('readystatechange', () => {
-            document.querySelectorAll('form[data-endpoint]').forEach((f) => { f.dataset.endpoint = 'https://forms.example.test/f'; });
-        });
-    });
+    await setEndpoint(page, 'https://forms.example.test/f');
     await page.goto('booking/');
     await page.locator('.calendar-day:not([disabled])').first().click();
     await fillContact(page);
@@ -112,6 +136,7 @@ test('remember my details fills the form next visit, and forgets when unticked',
 });
 
 test('careers form validates and falls back to email', async ({ page }) => {
+    await setEndpoint(page, '');
     await page.goto('careers/');
     await page.click('button[type=submit]');
     await expect(page.locator('[data-form-errors]')).toContainText('full name');

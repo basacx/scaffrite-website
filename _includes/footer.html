@@ -1,6 +1,6 @@
 <footer class="bg-construction-black pt-16 pb-8 border-t-4 border-fluoro-orange">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 mb-12">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-12">
             <div class="sm:col-span-2">
                 <div class="flex items-center gap-3 mb-6">
                     <span class="w-10 h-10 bg-fluoro-orange rounded flex items-center justify-center" aria-hidden="true">
@@ -49,7 +49,7 @@
                     <li class="flex items-center gap-3">
                         {% include icon.html name="phone" class="w-5 h-5 text-fluoro-orange flex-shrink-0" %}
                         {%- if site.phone_tel and site.phone_tel != "" %}
-                        <a href="tel:{{ site.phone_tel }}" class="hover:text-fluoro-orange"><span class="sr-only">Phone: </span>{{ site.phone_display }}</a>
+                        <a href="tel:{{ site.phone_tel }}" class="hover:text-fluoro-orange whitespace-nowrap"><span class="sr-only">Phone: </span>{{ site.phone_display }}</a>
                         {%- else %}
                         <span><span class="sr-only">Phone: </span>{{ site.phone_display }}</span>
                         {%- endif %}

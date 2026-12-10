@@ -89,7 +89,9 @@ npm test
 
 ## Booking form
 
-Set `booking_endpoint` in `_config.yml` to a form service URL (Formspree,
+This dev build has `booking_endpoint: "demo"`: forms show a "Demo build"
+notice, act as if they sent, and show what would have been sent. Nothing
+leaves the browser. Before launch, set `booking_endpoint` in `_config.yml` to a form service URL (Formspree,
 Web3Forms or similar, free tiers available) and booking requests and job
 applications are both sent there.
 Until then, pressing submit opens the visitor's email app with the booking
@@ -117,10 +119,10 @@ header and footer are filled in by Jekyll.
 - Replace the hot-linked project photos (`_data/projects.yml`, home hero) with
   Scaffrite's own images in `assets/img/`. If a photo fails to load, a branded
   placeholder shows instead of a broken image.
-- Set `booking_endpoint` in `_config.yml` (see "Booking form" above).
-- Set `phone_tel` in `_config.yml` to the real dialable number. "1300
-  SCAFFRITE" has too many letters to dial, so Call buttons stay hidden until
-  this is set.
+- Replace `booking_endpoint: "demo"` in `_config.yml` with a real form
+  service URL (see "Booking form" above).
+- Replace the test phone number (`phone_display`, `phone_tel`) in
+  `_config.yml` with the real one.
 - Review the privacy policy (`privacy.html`) against how bookings are handled.
 - Check the claims in `_data/credentials.yml` and `_data/faq.yml` are current.
 - Add social profile URLs under `social:` in `_config.yml`.

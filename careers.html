@@ -38,7 +38,8 @@ scripts:
 
         <div class="lg:col-span-3 glass-panel relative overflow-hidden rounded-2xl p-4 sm:p-8">
             <h2 class="font-display font-bold text-2xl mb-6">APPLY <span class="text-fluoro-orange">NOW</span></h2>
-            <form class="space-y-6" method="post" action="{{ site.booking_endpoint }}" novalidate data-simple-form data-endpoint="{{ site.booking_endpoint }}" data-email="{{ site.email }}" data-subject="Job application" data-sent-text="Thanks, your application has been sent. We'll be in touch when work comes up.">
+            <form class="space-y-6" method="post" {% if site.booking_endpoint contains 'http' %}action="{{ site.booking_endpoint }}" {% endif %}novalidate data-simple-form data-endpoint="{{ site.booking_endpoint }}" data-email="{{ site.email }}" data-subject="Job application" data-sent-text="Thanks, your application has been sent. We'll be in touch when work comes up.">
+                {% include demo-notice.html %}
                 <div class="hidden rounded-lg border border-red-400 bg-red-500/10 p-4 text-red-200" role="alert" tabindex="-1" data-form-errors></div>
 
                 <div class="grid sm:grid-cols-2 gap-6">
